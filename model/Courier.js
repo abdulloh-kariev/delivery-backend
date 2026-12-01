@@ -1,0 +1,17 @@
+const mongoose = require("mongoose")
+
+const courierSchema = new mongoose.Schema({
+    fullname: {
+        type: String,
+        required: true,
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    phone: String,
+    vehicle: String
+})
+
+module.exports = mongoose.model("Courier", courierSchema)
