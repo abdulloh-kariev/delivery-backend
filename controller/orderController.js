@@ -37,7 +37,7 @@ exports.createOrder = async (req, res) => {
 
 exports.updateOrderById = async (req, res) => {
     try {
-        const order = await Order.findByIdAndUpdate(req.params, req.body, { new: true })
+        const order = await Order.findByIdAndUpdate(req.params.id, req.body, { new: true })
 
         if(!order) {
             return res.status(404).json({ message: "Bunaqa order yoq!" })
@@ -51,7 +51,7 @@ exports.updateOrderById = async (req, res) => {
 
 exports.deleteOrderById = async (req, res) => {
     try {
-        const order = await Order.findByIdAndDelete(req.params).populate("courier", "fullname phone")
+        const order = await Order.findByIdAndDelete(req.params.id).populate("courier", "fullname phone")
 
         if(!order) {
             return res.status(404).json({ message: "Bunaqa order yoq!" })
@@ -65,14 +65,14 @@ exports.deleteOrderById = async (req, res) => {
 
 exports.getStats = async (req, res) => {
     try {
-        const res = await Order.aggregate([
+        const stats = await Order.aggregate([
             { $group: {
                 _id: "$status",
                 count: { $sum: 1 }
             } }
         ])
 
-        res.json(res)
+        res.json(stats)
     } catch (error) {
         res.status(500).json({ message: "Server xato!" })
     }
@@ -80,10 +80,10 @@ exports.getStats = async (req, res) => {
 
 exports.getOrderById = async (req,res) => {
     try {
-        const order = Order.findById(req.params)
+        const order = await Order.findById(req.params.id)
 
         if(!order) {
-            res.status(404).json({ message: "Bunaqa order yoq!" })
+            return res.status(404).json({ message: "Bunaqa order yoq!" })
         }
 
         res.json(order)
