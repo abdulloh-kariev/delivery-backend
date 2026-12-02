@@ -15,14 +15,16 @@ exports.createOrder = async (req, res) => {
     try {
         const { customerName, address, price, courier } = req.body
 
-        if(!customerName || !address || !price || !courier) {
+        if(!customerName || !address || !price) {
             return res.status(400).json({ message: "Xamma narsani toldirish kerak!" })
         }
 
-        const existingCourier = await Courier.findById(courier)
-
-        if(!existingCourier) {
-            return res.status(404).json({ message: "courier topilmadi!" })
+        if(courier) {
+            const existingCourier = await Courier.findById(courier)
+                
+            if(!existingCourier) {
+                return res.status(404).json({ message: "courier topilmadi!" })
+            }
         }
 
         const order = await Order.create(req.body)
